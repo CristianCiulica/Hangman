@@ -1,0 +1,546 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HangmanGame.ViewModels"
+             xmlns:m="using:HangmanGame.Models"
+             x:Class="HangmanGame.Views.GameView"
+             x:DataType="vm:GameViewModel"
+             x:CompileBindings="False"
+             Focusable="True"
+             Background="Transparent">
+
+    <UserControl.Resources>
+        <ControlTheme x:Key="LetterButton" TargetType="Button">
+            <Setter Property="MinWidth" Value="40"/>
+            <Setter Property="MinHeight" Value="40"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="CornerRadius" Value="11"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="SF Pro Display, -apple-system, Helvetica Neue, sans-serif"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style Selector="^:enabled">
+                <Setter Property="Background" Value="#BFFFFFFF"/>
+                <Setter Property="Foreground" Value="#1C1C1E"/>
+            </Style>
+            <Style Selector="^:enabled:pointerover">
+                <Setter Property="Background" Value="#26007AFF"/>
+            </Style>
+            <Style Selector="^:enabled:pressed">
+                <Setter Property="Background" Value="#4C007AFF"/>
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Background" Value="#0A000000"/>
+                <Setter Property="Foreground" Value="#2E000000"/>
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="CategoryChip" TargetType="Button">
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FontFamily" Value="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"/>
+            <Setter Property="Background" Value="#1A767680"/>
+            <Setter Property="Foreground" Value="#1C1C1E"/>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#1F007AFF"/>
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"/>
+            <Style Selector="^:pointerover">
+                <Setter Property="Opacity" Value="0.85"/>
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.35"/>
+            </Style>
+        </ControlTheme>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#E8EDF5" Offset="0"/>
+                <GradientStop Color="#D6E0EF" Offset="0.5"/>
+                <GradientStop Color="#CDDAF0" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Ellipse Width="600" Height="600"
+                 HorizontalAlignment="Right" VerticalAlignment="Top"
+                 Margin="0,-150,-150,0" Opacity="0.18">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#007AFF" Offset="0"/>
+                    <GradientStop Color="Transparent" Offset="1"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+        <Ellipse Width="400" Height="400"
+                 HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                 Margin="-100,0,0,-100" Opacity="0.15">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#5AC8FA" Offset="0"/>
+                    <GradientStop Color="Transparent" Offset="1"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <Grid Margin="24" RowDefinitions="Auto,16,*">
+            <Border Grid.Row="0" CornerRadius="20" Padding="20,14"
+                    BoxShadow="0 4 20 -2 #19000000, inset 0 1 0 0 #CCFFFFFF">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#BFFFFFFF" Offset="0"/>
+                        <GradientStop Color="#8CFFFFFF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Grid ColumnDefinitions="Auto,*,Auto,*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <Border Width="40" Height="40" CornerRadius="20" ClipToBounds="True"
+                                Background="#1A007AFF">
+                            <Image Source="{Binding PlayerAvatarImage}" Stretch="UniformToFill"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="{Binding PlayerName}"
+                                       FontSize="15" FontWeight="SemiBold"
+                                       FontFamily="SF Pro Display, -apple-system, Helvetica Neue, sans-serif"
+                                       Foreground="#1C1C1E"/>
+                            <TextBlock Text="{Binding GameStatus}"
+                                       FontSize="11"
+                                       FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                       Foreground="#8E8E93"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="2"
+                               Text="HANGMAN"
+                               FontSize="24" FontWeight="Bold"
+                               FontFamily="SF Pro Display, -apple-system, Helvetica Neue, sans-serif"
+                               Foreground="#1C1C1E"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               LetterSpacing="3"/>
+
+                    <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border CornerRadius="12" Padding="14,8">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                    <GradientStop Color="#26FF9500" Offset="0"/>
+                                    <GradientStop Color="#14FF9500" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <TextBlock Text="⏱"
+                                           FontSize="14" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding TimeRemaining}"
+                                           FontSize="20" FontWeight="Bold"
+                                           FontFamily="SF Pro Display, -apple-system, Helvetica Neue, sans-serif"
+                                           Foreground="#FF9500"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock Text="s"
+                                           FontSize="12" Foreground="#FF9500"
+                                           VerticalAlignment="Bottom" Margin="0,0,0,2"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="New"
+                                Command="{Binding NewGameCommand}"
+                                Theme="{StaticResource ActionButton}"
+                                Background="#80FFFFFF"
+                                Foreground="#1C1C1E"/>
+                        <Button Content="Save"
+                                Command="{Binding SaveGameCommand}"
+                                Theme="{StaticResource ActionButton}"
+                                Background="#80FFFFFF"
+                                Foreground="#1C1C1E"/>
+                        <Button Content="Open"
+                                Command="{Binding OpenGameCommand}"
+                                Theme="{StaticResource ActionButton}"
+                                Background="#80FFFFFF"
+                                Foreground="#1C1C1E"/>
+                        <Button Content="Stats"
+                                Command="{Binding StatisticsCommand}"
+                                Theme="{StaticResource ActionButton}"
+                                Background="#80FFFFFF"
+                                Foreground="#1C1C1E"/>
+                        <Button Content="← Back"
+                                Command="{Binding CancelCommand}"
+                                Theme="{StaticResource ActionButton}"
+                                Background="#80FFFFFF"
+                                Foreground="#1C1C1E"/>
+                        <Button Content="About"
+                                Command="{Binding AboutCommand}"
+                                Theme="{StaticResource ActionButton}"
+                                Background="#80FFFFFF"
+                                Foreground="#1C1C1E"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="2" ColumnDefinitions="300,16,*">
+
+                <StackPanel Grid.Column="0" Spacing="16">
+
+                    <Border CornerRadius="20" Padding="20"
+                            BoxShadow="0 4 20 -2 #19000000, inset 0 1 0 0 #CCFFFFFF">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                <GradientStop Color="#BFFFFFFF" Offset="0"/>
+                                <GradientStop Color="#8CFFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                        <StackPanel Spacing="14">
+                            <TextBlock Text="CATEGORY"
+                                       FontSize="11" FontWeight="SemiBold"
+                                       FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                       Foreground="#8E8E93" LetterSpacing="1.5"/>
+                            <ItemsControl ItemsSource="{Binding Categories}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding}"
+                                                Margin="0,0,6,6"
+                                                Theme="{StaticResource CategoryChip}"
+                                                Command="{Binding $parent[UserControl].DataContext.SetCategoryCommand}"
+                                                CommandParameter="{Binding}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{Binding SelectedCategory, StringFormat='Selected: {0}'}"
+                                       FontSize="12"
+                                       FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                       Foreground="#007AFF" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border CornerRadius="20" Padding="20"
+                            BoxShadow="0 4 20 -2 #19000000, inset 0 1 0 0 #CCFFFFFF">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                <GradientStop Color="#BFFFFFFF" Offset="0"/>
+                                <GradientStop Color="#8CFFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="LIVES"
+                                       FontSize="11" FontWeight="SemiBold"
+                                       FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                       Foreground="#8E8E93" LetterSpacing="1.5"/>
+
+                            <Canvas Width="200" Height="200" HorizontalAlignment="Center">
+                                <Rectangle Canvas.Left="20" Canvas.Top="185" Width="160" Height="6"
+                                           RadiusX="3" RadiusY="3" Fill="#C7C7CC"/>
+                                <Rectangle Canvas.Left="60" Canvas.Top="20" Width="6" Height="165"
+                                           RadiusX="3" RadiusY="3" Fill="#C7C7CC"/>
+                                <Rectangle Canvas.Left="60" Canvas.Top="20" Width="80" Height="6"
+                                           RadiusX="3" RadiusY="3" Fill="#C7C7CC"/>
+                                <Rectangle Canvas.Left="133" Canvas.Top="26" Width="4" Height="22"
+                                           RadiusX="2" RadiusY="2" Fill="#C7C7CC"/>
+
+                                <Ellipse Canvas.Left="118" Canvas.Top="48" Width="36" Height="36"
+                                         Stroke="#1C1C1E" StrokeThickness="3" Fill="Transparent"
+                                         IsVisible="{Binding HangmanParts[0].IsVisible}"/>
+                                <Rectangle Canvas.Left="133" Canvas.Top="84" Width="4" Height="44"
+                                           RadiusX="2" RadiusY="2" Fill="#1C1C1E"
+                                           IsVisible="{Binding HangmanParts[1].IsVisible}"/>
+                                <Line StartPoint="135,90" EndPoint="110,115"
+                                      Stroke="#1C1C1E" StrokeThickness="3"
+                                      IsVisible="{Binding HangmanParts[2].IsVisible}"/>
+                                <Line StartPoint="135,90" EndPoint="160,115"
+                                      Stroke="#1C1C1E" StrokeThickness="3"
+                                      IsVisible="{Binding HangmanParts[3].IsVisible}"/>
+                                <Line StartPoint="135,128" EndPoint="110,160"
+                                      Stroke="#1C1C1E" StrokeThickness="3"
+                                      IsVisible="{Binding HangmanParts[4].IsVisible}"/>
+                                <Line StartPoint="135,128" EndPoint="160,160"
+                                      Stroke="#1C1C1E" StrokeThickness="3"
+                                      IsVisible="{Binding HangmanParts[5].IsVisible}"/>
+                            </Canvas>
+
+                            <Border CornerRadius="10" Padding="12,8"
+                                    Background="#14FF3B30">
+                                <TextBlock Text="{Binding LivesText}"
+                                           FontSize="20"
+                                           FontFamily="Courier New, monospace"
+                                           FontWeight="Bold"
+                                           Foreground="#FF3B30"
+                                           HorizontalAlignment="Center"
+                                           LetterSpacing="4"/>
+                            </Border>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Level"
+                                           FontSize="13" Foreground="#8E8E93"
+                                           FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                           VerticalAlignment="Center"/>
+                                <Border Grid.Column="1" CornerRadius="10" Padding="12,4"
+                                        Background="#1A007AFF">
+                                    <TextBlock Text="{Binding Level, StringFormat='{}{0}/3'}"
+                                               FontSize="15" FontWeight="Bold"
+                                               FontFamily="SF Pro Display, -apple-system, Helvetica Neue, sans-serif"
+                                               Foreground="#007AFF"/>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Grid Grid.Column="2" RowDefinitions="Auto,16,Auto,16,*">
+
+                    <Border Grid.Row="0" CornerRadius="20" Padding="28,24"
+                            BoxShadow="0 4 20 -2 #19000000, inset 0 1 0 0 #CCFFFFFF">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                <GradientStop Color="#BFFFFFFF" Offset="0"/>
+                                <GradientStop Color="#8CFFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="{Binding SelectedCategory, StringFormat='{}{0}'}"
+                                       FontSize="11" FontWeight="SemiBold"
+                                       FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                       Foreground="#8E8E93" LetterSpacing="1.5"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding DisplayWord}"
+                                       FontSize="46" FontWeight="Bold"
+                                       FontFamily="SF Mono, Menlo, Courier New, monospace"
+                                       Foreground="#007AFF"
+                                       HorizontalAlignment="Center"
+                                       LetterSpacing="8"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="2" CornerRadius="16" Padding="20,14"
+                            IsVisible="{Binding IsGameOver}"
+                            BoxShadow="0 4 16 0 #14000000">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                <GradientStop Color="#CCFFFFFF" Offset="0"/>
+                                <GradientStop Color="#99FFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="{Binding GameOverMessage}"
+                                   FontSize="16" FontWeight="SemiBold"
+                                   FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                   HorizontalAlignment="Center"
+                                   Foreground="#1C1C1E"/>
+                    </Border>
+
+                    <Border Grid.Row="4" CornerRadius="20" Padding="20"
+                            BoxShadow="0 4 20 -2 #19000000, inset 0 1 0 0 #CCFFFFFF">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                <GradientStop Color="#B8FFFFFF" Offset="0"/>
+                                <GradientStop Color="#85FFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                        <StackPanel Spacing="14">
+                            <TextBlock Text="GUESS A LETTER"
+                                       FontSize="11" FontWeight="SemiBold"
+                                       FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                       Foreground="#8E8E93" LetterSpacing="1.5"
+                                       HorizontalAlignment="Center"/>
+
+                            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                                    <ItemsControl ItemsSource="{Binding Letters}"
+                                                  x:Name="Row1">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal" MaxWidth="520"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:LetterViewModel">
+                                                <Button Content="{Binding Letter}"
+                                                        Theme="{StaticResource LetterButton}"
+                                                        IsEnabled="{Binding IsEnabled}"
+                                                        Command="{Binding $parent[UserControl].DataContext.GuessLetterCommand}"
+                                                        CommandParameter="{Binding Letter}"
+                                                        Margin="2"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <TextBlock Text="Press A–Z on keyboard to guess"
+                                       FontSize="12"
+                                       FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                       Foreground="#C7C7CC"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+
+
+        <Border IsVisible="{Binding IsSaveDialogOpen}"
+                Background="#66000000"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch">
+            <Border Width="360" CornerRadius="20" Padding="28"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    BoxShadow="0 20 60 -10 #40000000">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#EBFFFFFF" Offset="0"/>
+                        <GradientStop Color="#F2F5F7FA" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel Spacing="20">
+                    <TextBlock Text="Save Game"
+                               FontSize="20" FontWeight="Bold"
+                               FontFamily="SF Pro Display, -apple-system, Helvetica Neue, sans-serif"
+                               Foreground="#1C1C1E" HorizontalAlignment="Center"/>
+                    <TextBox Text="{Binding SaveNameInput}"
+                             PlaceholderText="Save name..."
+                             Background="#111111"
+                             BorderBrush="#007AFF"
+                             BorderThickness="1"
+                             CornerRadius="12"
+                             Padding="14,0"
+                             FontSize="15" Height="44"
+                             Foreground="White"
+                             VerticalContentAlignment="Center"
+                             FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"/>
+                    <Grid ColumnDefinitions="*,12,*">
+                        <Button Grid.Column="0" Content="Cancel"
+                                Command="{Binding CancelSaveDialogCommand}"
+                                Background="#1F8E8E93"
+                                Foreground="#8E8E93"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Height="44" CornerRadius="12"
+                                FontSize="15" FontWeight="SemiBold"
+                                FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"/>
+                        <Button Grid.Column="2" Content="Save"
+                                Command="{Binding ConfirmSaveCommand}"
+                                Background="#D9007AFF"
+                                Foreground="White"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Height="44" CornerRadius="12"
+                                FontSize="15" FontWeight="SemiBold"
+                                FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Border>
+
+        <Border IsVisible="{Binding IsOpenDialogOpen}"
+                Background="#66000000"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch">
+            <Border Width="420" CornerRadius="20" Padding="28"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    BoxShadow="0 20 60 -10 #40000000">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#EBFFFFFF" Offset="0"/>
+                        <GradientStop Color="#F2F5F7FA" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel Spacing="20">
+                    <TextBlock Text="Load Saved Game"
+                               FontSize="20" FontWeight="Bold"
+                               FontFamily="SF Pro Display, -apple-system, Helvetica Neue, sans-serif"
+                               Foreground="#1C1C1E" HorizontalAlignment="Center"/>
+                    <ListBox ItemsSource="{Binding SavedGames}"
+                             SelectedItem="{Binding SelectedSavedGame}"
+                             Background="#0F767680"
+                             MaxHeight="200" CornerRadius="12">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="m:GameSave">
+                                <TextBlock Text="{Binding SaveName}"
+                                           FontSize="14" Padding="8,4"
+                                           FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                           Foreground="#1C1C1E"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Grid ColumnDefinitions="*,12,*">
+                        <Button Grid.Column="0" Content="Cancel"
+                                Command="{Binding CloseOpenDialogCommand}"
+                                Background="#1F8E8E93"
+                                Foreground="#8E8E93"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Height="44" CornerRadius="12"
+                                FontSize="15" FontWeight="SemiBold"
+                                FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"/>
+                        <Button Grid.Column="2" Content="Load"
+                                Command="{Binding LoadSelectedSaveCommand}"
+                                Background="#D9007AFF"
+                                Foreground="White"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Height="44" CornerRadius="12"
+                                FontSize="15" FontWeight="SemiBold"
+                                FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Border>
+
+        <Border IsVisible="{Binding IsAboutOpen}"
+                Background="#66000000"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch">
+            <Border Width="340" CornerRadius="20" Padding="28"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    BoxShadow="0 20 60 -10 #40000000">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#EBFFFFFF" Offset="0"/>
+                        <GradientStop Color="#F2F5F7FA" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel Spacing="16" HorizontalAlignment="Center">
+                    <TextBlock Text="Hangman"
+                               FontSize="28" FontWeight="Bold"
+                               FontFamily="SF Pro Display, -apple-system, Helvetica Neue, sans-serif"
+                               Foreground="#1C1C1E" HorizontalAlignment="Center"/>
+                    <StackPanel Spacing="6" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding StudentName}"
+                                   FontSize="15" HorizontalAlignment="Center"
+                                   FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                   Foreground="#1C1C1E"/>
+                        <TextBlock Text="{Binding GroupName}"
+                                   FontSize="13" HorizontalAlignment="Center"
+                                   FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
+                                   Foreground="#8E8E93"/>
+                    </StackPanel>
+                    <Button Content="Done"
+                            Command="{Binding CloseAboutCommand}"
+                            Background="#007AFF"
+                            Foreground="White"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Height="44" CornerRadius="12"
+                            FontSize="15" FontWeight="SemiBold"
+                            FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"/>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HangmanGame.ViewModels"
+             x:Class="HangmanGame.Views.CategorySelectView"
+             x:DataType="vm:CategorySelectViewModel"
+             x:CompileBindings="False"
+             Background="Transparent">
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#E8EDF5" Offset="0"/>
+                <GradientStop Color="#D6E0EF" Offset="0.5"/>
+                <GradientStop Color="#CDDAF0" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid RowDefinitions="Auto,*,Auto" Margin="40" RowSpacing="20"
+              HorizontalAlignment="Center" VerticalAlignment="Center"
+              MaxWidth="700">
+
+            <Border CornerRadius="20" Padding="32">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#B8FFFFFF" Offset="0"/>
+                        <GradientStop Color="#85FFFFFF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel Spacing="8" HorizontalAlignment="Center">
+                    <TextBlock Text="Choose Category" FontSize="32" FontWeight="Bold"
+                               Foreground="#1C1C1E" TextAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Select a word category and start playing" FontSize="14"
+                               Foreground="#8E8E93" TextAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding SelectedCategory, StringFormat='Selected: {0}'}"
+                               FontSize="14" FontWeight="SemiBold"
+                               Foreground="#007AFF" TextAlignment="Center"
+                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" CornerRadius="20" Padding="32">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#B8FFFFFF" Offset="0"/>
+                        <GradientStop Color="#85FFFFFF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <ItemsControl ItemsSource="{Binding Categories}" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center" MaxWidth="600"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding}"
+                                    Margin="10"
+                                    Padding="24,14"
+                                    FontSize="16"
+                                    FontWeight="SemiBold"
+                                    Foreground="#1C1C1E"
+                                    Background="#99FFFFFF"
+                                    Command="{Binding $parent[UserControl].DataContext.SelectCategoryCommand}"
+                                    CommandParameter="{Binding}"
+                                    CornerRadius="12"
+                                    MinWidth="160"
+                                    HorizontalContentAlignment="Center"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12" HorizontalAlignment="Center" MaxWidth="300">
+                <Button Grid.Column="0" Content="Start Game"
+                        FontWeight="Bold" FontSize="14" Height="44"
+                        Foreground="#1C1C1E"
+                        Background="#99FFFFFF"
+                        CornerRadius="12"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding StartGameCommand}"/>
+                <Button Grid.Column="1" Content="Back"
+                        FontWeight="Bold" FontSize="14" Height="44"
+                        Foreground="#1C1C1E"
+                        Background="#99FFFFFF"
+                        CornerRadius="12"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding BackCommand}"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>
