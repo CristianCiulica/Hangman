@@ -29,6 +29,7 @@ public partial class GameViewModel : ViewModelBase
     [ObservableProperty] private string _playerName = string.Empty;
     [ObservableProperty] private string _playerImagePath = string.Empty;
     [ObservableProperty] private Bitmap? _playerAvatarImage;
+    
     [ObservableProperty] private string _displayWord = string.Empty;
     [ObservableProperty] private int _mistakes;
     [ObservableProperty] private int _level;
@@ -47,8 +48,8 @@ public partial class GameViewModel : ViewModelBase
 
     [ObservableProperty] private bool _isAboutOpen;
     [ObservableProperty] private string _studentName = "Ciulică Cristian";
-    [ObservableProperty] private string _groupName = "grupa 10LF341";
-    [ObservableProperty] private string _specialization = "informatica aplicata";
+    [ObservableProperty] private string _groupName = "Grupa 10LF341";
+    [ObservableProperty] private string _specialization = "Informatica aplicata";
 
     public ObservableCollection<LetterViewModel> Letters { get; } = new();
     public ObservableCollection<string> Categories { get; } = new();
@@ -187,8 +188,7 @@ public partial class GameViewModel : ViewModelBase
         }
         else
         {
-            pool = _allWords.ContainsKey(SelectedCategory)
-                ? _allWords[SelectedCategory]
+            pool = _allWords.ContainsKey(SelectedCategory) ? _allWords[SelectedCategory]
                 : _allWords.Values.SelectMany(v => v).ToList();
         }
 
@@ -426,17 +426,14 @@ public partial class GameViewModel : ViewModelBase
         (SaveGameCommand as RelayCommand)?.NotifyCanExecuteChanged();
         (ConfirmSaveCommand as RelayCommand)?.NotifyCanExecuteChanged();
     }
-
     partial void OnSaveNameInputChanged(string value)
     {
         (ConfirmSaveCommand as RelayCommand)?.NotifyCanExecuteChanged();
     }
-
     partial void OnIsSaveDialogOpenChanged(bool value)
     {
         (ConfirmSaveCommand as RelayCommand)?.NotifyCanExecuteChanged();
     }
-
     partial void OnSelectedSavedGameChanged(GameSave? value)
     {
         (LoadSelectedSaveCommand as RelayCommand)?.NotifyCanExecuteChanged();

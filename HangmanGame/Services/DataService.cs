@@ -28,13 +28,14 @@ public static class DataService
     {
         WriteIndented = true
     };
-
+ 
     static DataService()
     {
         Directory.CreateDirectory(DataDir);
         Directory.CreateDirectory(SavesDir);
         Directory.CreateDirectory(AvatarsDir);
     }
+    
     public static List<User> LoadUsers()
     {
         if (!File.Exists(UsersFile)) 
@@ -250,7 +251,8 @@ public static class DataService
             ps.Categories[category] = new CategoryStats();
 
         ps.Categories[category].GamesPlayed++;
-        if (won) ps.Categories[category].GamesWon++;
+        if (won) 
+            ps.Categories[category].GamesWon++;
 
         SaveAllStats(allStats);
     }

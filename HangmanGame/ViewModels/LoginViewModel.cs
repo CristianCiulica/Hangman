@@ -187,6 +187,8 @@ public partial class LoginViewModel : ViewModelBase
     }
 }
 
+
+
 public partial class AvatarOption : ObservableObject
 {
     public string FilePath { get; }

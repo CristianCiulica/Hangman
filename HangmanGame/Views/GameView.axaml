@@ -19,6 +19,7 @@
             <Setter Property="FontFamily" Value="SF Pro Display, -apple-system, Helvetica Neue, sans-serif"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
+            
             <Style Selector="^:enabled">
                 <Setter Property="Background" Value="#BFFFFFFF"/>
                 <Setter Property="Foreground" Value="#1C1C1E"/>
@@ -61,6 +62,7 @@
                 <Setter Property="Opacity" Value="0.35"/>
             </Style>
         </ControlTheme>
+        
     </UserControl.Resources>
 
     <Grid>
@@ -138,6 +140,7 @@
                                     <GradientStop Color="#14FF9500" Offset="1"/>
                                 </LinearGradientBrush>
                             </Border.Background>
+                            
                             <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                 <TextBlock Text="⏱"
                                            FontSize="14" VerticalAlignment="Center"/>
@@ -235,7 +238,7 @@
                                 <GradientStop Color="#8CFFFFFF" Offset="1"/>
                             </LinearGradientBrush>
                         </Border.Background>
-
+<!-- Desen -->
                         <StackPanel Spacing="12">
                             <TextBlock Text="LIVES"
                                        FontSize="11" FontWeight="SemiBold"
@@ -358,7 +361,7 @@
                                        FontFamily="SF Pro Text, -apple-system, Helvetica Neue, sans-serif"
                                        Foreground="#8E8E93" LetterSpacing="1.5"
                                        HorizontalAlignment="Center"/>
-
+<!-- Tastatura -->
                             <StackPanel Spacing="8" HorizontalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                                     <ItemsControl ItemsSource="{Binding Letters}"
@@ -393,7 +396,7 @@
             </Grid>
         </Grid>
 
-
+<!-- Ferestre -->
         <Border IsVisible="{Binding IsSaveDialogOpen}"
                 Background="#66000000"
                 HorizontalAlignment="Stretch"
